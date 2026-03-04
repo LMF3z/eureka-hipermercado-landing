@@ -1,0 +1,30 @@
+---
+import { InstagramFeedComponent } from './InstagramFeedComponent';
+
+const instagramApiUrl = import.meta.env.GRAPH_INSTAGRAN_API_URL;
+const accessToken = import.meta.env.INSTAGRAM_ACCESS_TOKEN;
+const instagramLink = import.meta.env.INSTAGRAM_LINK;
+
+let feed = [];
+let error = null;
+
+try {
+  const response = await fetch(`${instagramApiUrl}=${accessToken}`);
+
+  if (!response.ok) {
+    throw new Error(`Instagram API responded with status: ${response.status}`);
+  }
+
+  const data = await response.json();
+  feed = data.data?.slice(0, 8) || []; // Show latest 8 posts
+} catch (e) {
+  console.error('Error fetching Instagram feed:', e);
+  error = 'No se pudo cargar el feed de Instagram.';
+}
+---
+
+<InstagramFeedComponent
+  feed={feed}
+  error={error}
+  instagramLink={instagramLink}
+/>
